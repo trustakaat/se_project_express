@@ -1,24 +1,20 @@
-const mongoose = require("mongoose");
-
-mongoose.connect("mongodb://127.0.0.1:27017/wtwr_db");
-
 const express = require("express");
-
-const { PORT = 3001 } = process.env;
+const mongoose = require("mongoose");
+const cors = require("cors");
 
 const mainRouter = require("./routes/index");
 
+const { PORT = 3001 } = process.env;
+
 const app = express();
 
+mongoose.connect("mongodb://127.0.0.1:27017/wtwr_db");
+
+app.use(cors());
 app.use(express.json());
+
+app.use("/", mainRouter);
 
 app.listen(PORT, () => {
   console.log(`App listening on port ${PORT}`);
 });
-
-app.use((req, res, next) => {
-  req.user = { _id: "6ac3ffcad50bc01694aa0326" };
-  next();
-});
-
-app.use("/", mainRouter);
